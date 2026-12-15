@@ -14,7 +14,10 @@ const CONFIG = {
 
   // Tema: "liturgico" cambia solo (morado en Adviento/Cuaresma, dorado en
   // Navidad/Pascua, azul el resto del año). O fijo: "azul" | "morado" | "dorado".
-  tema: "liturgico",
+  tema: "azul", // azul | morado | dorado (fijo, sin cambio por período)
+  colores: { // Paleta personalizada (opcional; deja "" para usar la del tema)
+    primario: "", acento: "", fondo: "", tarjeta: "", texto: "", acordes: ""
+  },
 
   // Enlaces opcionales: si quedan vacíos, su tarjeta no aparece en el inicio.
   calendarioUrl: "",  // feed de eventos (Google Apps Script que devuelve JSON)
