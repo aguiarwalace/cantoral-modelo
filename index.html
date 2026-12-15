@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    
+    
+    <!-- Configurações para Web App e Safari no iOS -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Cantoral">
+    
+    <!-- ETIQUETAS META ANTI-CACHÉ (Evitan que el HTML quede desactualizado) -->
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+
+    <title>Cantoral del Ministerio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="data:,">
+</head>
+    
+<body>
+    <!-- ENCABEZADO PRINCIPAL -->
+<header>
+        <div class="header-left">
+            <a href="index.html">
+                <img data-config-logo="blanco" alt="Logo" class="logo-mini">
+                <h1 data-config-nombre>Cantoral del Ministerio</h1>
+            </a>
+        </div>
+
+        <!-- CONTENEDOR DE BOTONES DERECHOS -->
+        <div class="header-right">
+            <button id="menu-btn" class="header-icon-btn" onclick="toggleMenu()" aria-label="Abrir menú">☰</button>
+            <button id="cal-btn" class="header-icon-btn" onclick="window.location.href='celebraciones.html'" aria-label="Ver celebraciones">📅</button>
+        </div>
+    </header>
+
+    <!-- CONTENEDOR PRINCIPAL DE CONTENIDO / CANCIONES -->
+    <main id="main-content">
+        <div id="welcome-screen" class="welcome-container">
+            
+            <!-- CAPA DE FOTO DE FONDO -->
+            <div class="welcome-bg-image"></div>
+
+            <!-- CONTENIDO EN PRIMER PLANO -->
+            <img data-config-logo="normal" alt="Logo Grande" class="logo-large">
+            <h2 class="welcome-title" data-config-lema></h2>
+            <!-- CALENDARIO DEL MES -->
+            <div class="calendar-container">
+                <h3>Save the date!</h3>
+                <!-- Mensaje temporal de carga -->
+                <div id="calendar-loading" style="font-size: 0.9em; color: #666; text-align: center;">
+                    Cargando eventos...
+                </div>
+
+                <!-- Lista dinámica de eventos -->
+                <div id="calendar-events-list"></div>
+            </div>
+            <!-- CUADRÍCULA DE ACCESOS RÁPIDOS -->
+            <div class="dashboard-grid">              
+                <div class="dash-card" onclick="toggleMenu()">
+                    <div class="dash-icon" style="background: rgba(0, 52, 104, 0.1); color: var(--primary);">🔍</div>
+                    <div class="dash-info">
+                        <h3>Buscar Cantos</h3>
+                        <p>Explora por títulos, frases o apartados litúrgicos.</p>
+                    </div>
+                </div>
+
+                <div class="dash-card" onclick="window.location.href='celebraciones.html'">
+                    <div class="dash-icon" style="background: rgba(212, 175, 55, 0.15); color: #bfa02c;">📅</div>
+                    <div class="dash-info">
+                        <h3>Celebraciones</h3>
+                        <p>Revisa las fechas y los cantos asignados para cada Misa.</p>
+                    </div>
+                </div>
+
+                <a data-config-link="afinadorUrl" target="_blank" class="dash-card-link" style="display:none">
+                    <div class="dash-card">
+                        <div class="dash-icon" style="background: rgba(255, 0, 242, 0.1); color: #ff00dd;">🙏</div>
+                        <div class="dash-info">
+                            <h3>Afinador</h3>
+                            <p>Afina tu guitarra antes de tocar</p>
+                        </div>
+                    </div>
+                </a>
+
+                <a data-config-link="misalUrl" target="_blank" class="dash-card-link">
+                    <div class="dash-card">
+                        <div class="dash-icon" style="background: rgba(6, 192, 31, 0.1); color: #2bff00;">⛪</div>
+                        <div class="dash-info">
+                            <h3 data-config-texto="misalEtiqueta">Misal del mes</h3>
+                            <p>Antífona, oraciones y lecturas para la Misa</p>
+                        </div>
+                    </div>
+                </a>
+
+                <a data-config-link="driveUrl" target="_blank" class="dash-card-link">
+                    <div class="dash-card">
+                        <div class="dash-icon" style="background: rgba(231, 76, 60, 0.1); color: #e74c3c;">📕</div>
+                        <div class="dash-info">
+                            <h3>Archivos internos (PDF)</h3>
+                            <p>Cantorales, reglamento y organigrama en PDF.</p>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="aportar.html" class="dash-card-link">
+                    <div class="dash-card">
+                        <div class="dash-icon" style="background: rgba(52, 152, 219, 0.1); color: #3498db;">🎵</div>
+                        <div class="dash-info">
+                            <h3>Aportar un canto</h3>
+                            <p>Propón un canto nuevo para el repertorio.</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- MENÚ LATERAL (SIDEBAR) -->
+    <nav id="sidebar">
+        <div class="sidebar-header">
+            <h3>Menú</h3>
+            <button onclick="toggleMenu()">✕</button>
+        </div>
+        
+        <div class="search-box">
+            <input type="text" id="search-input" placeholder="Título o frase de la letra..." onkeyup="filterSongs()">
+        </div>
+
+        <div class="filter-box">
+            <select id="category-filter" onchange="filterSongs()">
+                <option value="todos">Todos los apartados</option>
+                <option value="entrada">Entrada</option>
+                <option value="piedad">Piedad</option>
+                <option value="aspersion">Aspersión</option>
+                <option value="gloria">Gloria</option>
+                <option value="salmo">Salmo</option>
+                <option value="aleluya">Aleluya</option>
+                <option value="ofrendas">Ofrendas</option>
+                <option value="ofertorio">Ofertorio</option>
+                <option value="santo">Santo</option>
+                <option value="doxologia">Doxología</option>
+                <option value="padrenuestro">Padre Nuestro</option>
+                <option value="cordero">Cordero</option>
+                <option value="comunion">Comunión</option>
+                <option value="reflexion">Reflexión</option>
+                <option value="salida">Salida</option>
+                <option value="adoracion">Adoración</option>
+                <option value="espiritusanto">Espíritu Santo</option>
+                <option value="marianos">Marianos</option>
+                <option value="navidad">Navidad</option>
+                <option value="alabanza">Alabanza</option>
+                <option value="pasion">La Pasión</option>
+                <option value="jmj">Himnos JMJ</option>
+                <option value="boda">Boda</option>
+                <option value="ministerio">Del ministerio</option>
+            </select>
+        </div>
+
+        <button class="btn-clear" onclick="clearSearch()" style="width: 100%; margin-bottom: 10px; background: #eee; color: #333; border: 1px solid #ccc; padding: 5px; cursor: pointer; border-radius: 4px;">
+            🧹 Limpiar búsqueda
+        </button>
+
+        <div id="song-list-container" style="max-height: 60vh; overflow-y: auto; margin-bottom: 15px;"></div>
+
+        <div class="sidebar-footer" style="display: flex; flex-direction: column; gap: 10px;">
+            <button id="gen-repertorio-btn" onclick="generateRepertoire()" style="background: var(--accent); color: white; padding: 10px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold;">
+                📊 Generar Repertorio
+            </button>
+            
+            <!--<button onclick="toggleDarkMode()" style="background: #444; color: white; padding: 10px; border: none; border-radius: 5px; cursor: pointer;">
+                🌓 Modo Oscuro/Claro
+            </button>-->
+        </div>
+    </nav>
+
+    <!-- SCRIPTS PRINCIPALES -->
+    <script src="config.js"></script>
+    <script src="lista_canciones.js"></script>
+    <script src="script.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js')
+                    .then(reg => console.log('Modo offline listo', reg))
+                    .catch(err => console.log('Error SW', err));
+            });
+        }
+    </script>
+</body>
+</html>

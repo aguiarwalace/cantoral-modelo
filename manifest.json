@@ -1,0 +1,10 @@
+{
+  "name": "Cantoral del Ministerio",
+  "short_name": "Cantoral",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#003468",
+  "orientation": "portrait",
+  "icons": []
+}

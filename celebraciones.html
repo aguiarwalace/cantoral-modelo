@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Cantos por Celebración</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ========================================================
+           NUEVO: CANDADO DE SEGURIDAD CONTRA SCROLL LATERAL 
+           ======================================================== */
+        /* 1. Obliga a todos los elementos a calcular su tamaño correctamente */
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        /* 2. Elimina márgenes de fábrica del teléfono y prohíbe el desborde horizontal */
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden; /* Candado definitivo: elimina el scroll lateral */
+        }
+
+        /* Ajustes de estilo para mantener consistencia */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            background-color: var(--primary, #004488);
+            color: white;
+            height: 70px;
+            width: 100%;
+        }
+
+        .header-left a {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+            color: white;
+        }
+
+        .selector-container { 
+            display: flex; 
+            gap: 10px; 
+            margin: 30px 0;
+            justify-content: center;
+            flex-wrap: wrap;
+            width: 100%;
+        }
+
+        select { 
+            padding: 12px; 
+            border-radius: 8px; 
+            border: 2px solid #dce4ec; 
+            font-size: 16px; 
+            min-width: 200px;
+            cursor: pointer;
+        }
+
+        .misa-titulo { 
+            color: #004488; 
+            border-bottom: 2px solid #004488; 
+            padding-bottom: 10px; 
+            margin: 20px 0 20px 0; 
+            text-align: center;
+            font-size: 1.8rem;
+            width: 100%;
+        }
+
+        /* Barra de controles superiores */
+        .barra-herramientas {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #eee;
+            padding: 10px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            width: 100%;
+        }
+
+        body.dark-mode .barra-herramientas { background: #333; }
+
+        .song-card {
+            background: var(--bg-card, #fff);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            position: relative;
+            width: 100%;
+            overflow-x: hidden; /* Evita que acordes largos al final del renglón estiren la tarjeta */
+        }
+
+        .song-card h3 { color: var(--primary, #004488); margin: 0; }
+        
+        body.dark-mode { background: #1a1a1a; color: white; }
+        body.dark-mode .song-card { background: #2d2d2d; color: white; }
+        body.dark-mode .misa-titulo { color: #5dade2; border-color: #5dade2; }
+
+        /* Clases para la distribución responsiva de las tarjetas */
+        .song-header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+        }
+
+        .song-header-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 8px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+            width: 100%;
+        }
+
+        /* ========================================================
+           MODIFICACIÓN MÓVIL: Ajustes finos para pantallas móviles 
+           ======================================================== */
+        @media (max-width: 600px) {
+            #main-content {
+                padding: 10px;
+            }
+
+            /* Evitamos que la caja elástica interna intente medir más de la pantalla */
+            #main-content > div {
+                padding: 0 5px !important;
+            }
+
+            .song-card {
+                padding: 20px 15px;
+            }
+
+            .barra-herramientas {
+                flex-direction: column;
+                gap: 12px;
+                align-items: stretch;
+                text-align: center;
+            }
+
+            .barra-herramientas .controles-tono {
+                justify-content: center;
+            }
+
+            .song-header-top {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+
+            .song-header-top .controles-tono {
+                align-self: flex-end;
+            }
+
+            .song-header-meta {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 6px;
+            }
+        }
+
+        /* Ocultar elementos al imprimir PDF */
+        @media print {
+            header, .selector-container, .barra-herramientas, .controles-tono, #btn-volver {
+                display: none !important;
+            }
+            .song-card { box-shadow: none; border: 1px solid #eee; page-break-after: always; }
+            body { background: white; color: black; }
+        }
+    </style>
+    <link rel="icon" href="data:,">
+</head>
+<body>
+    <header>
+        <div class="header-left">
+            <a href="index.html">
+                <img data-config-logo="blanco" alt="Logo" style="height: 40px;">
+                <h1>Celebración</h1>
+            </a>
+        </div>
+        <!--<button onclick="toggleDarkMode()" style="background:none; border:none; color:white; font-size:1.5rem; cursor:pointer;">🌓</button>-->
+    </header>
+
+    <main id="main-content">
+        <!-- Contenedor interno restringido herméticamente al ancho del dispositivo móvil -->
+        <div style="width: 100%; max-width: 800px; display: flex; flex-direction: column; overflow: hidden;">
+            
+            <div id="zona-seleccion" class="selector-container">
+                <select id="select-ciclo" onchange="cargarCelebraciones()">
+                    <option value="">Año / Ciclo...</option>
+                    <option value="Ciclo A">Año A</option>
+                    <option value="Ciclo B">Año B</option>
+                    <option value="Ciclo C">Año C</option>
+                    <option value="Solemnidades">Solemnidades</option>
+                    <option value="Eventos">Eventos</option>
+                </select>
+
+                <select id="select-misa" onchange="mostrarMisa()" disabled>
+                    <option value="">Celebración...</option>
+                </select>
+            </div>
+
+            <div id="contenedor-misa">
+                <!-- Las tarjetas de cantos se inyectan dinámicamente aquí -->
+            </div>
+
+            <div id="btn-volver-container" style="text-align: center; margin-top: 20px; display: none;">
+                <button onclick="location.reload()" class="btn-primary" style="width: auto; padding: 10px 30px;">↩️</button>
+            </div>
+            
+        </div>
+    </main>
+
+    <script src="config.js"></script>
+    <script src="lista_canciones.js"></script>
+    <script src="salmo.js"></script>
+    <script src="calendario.js"></script>
+    <script src="script.js"></script> 
+    
+    <script>
+        let fontSizeGlobal = 1.2;
+
+        const escalaSostenidosLocal = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+        const escalaBemolesLocal = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B'];
+        const tonosConBemolesLocal = ['F', 'Bb', 'Eb', 'Ab', 'Dm', 'Gm', 'Cm', 'Fm'];
+
+        function cargarCelebraciones() {
+            const ciclo = document.getElementById('select-ciclo').value;
+            const selectMisa = document.getElementById('select-misa');
+            selectMisa.innerHTML = '<option value="">Celebración...</option>';
+            
+            if (ciclo && datosLiturgicos[ciclo]) {
+                datosLiturgicos[ciclo].forEach(misa => {
+                    let opt = document.createElement('option');
+                    opt.value = misa.id;
+                    opt.textContent = misa.nombre;
+                    selectMisa.appendChild(opt);
+                });
+                selectMisa.disabled = false;
+            } else {
+                selectMisa.disabled = true;
+            }
+        }
+
+        function cambiarTextoGlobal(delta) {
+            fontSizeGlobal += delta;
+            if (fontSizeGlobal < 0.8) fontSizeGlobal = 0.8;
+            if (fontSizeGlobal > 2.5) fontSizeGlobal = 2.5;
+            
+            document.querySelectorAll('.lyrics-container').forEach(el => {
+                el.style.fontSize = fontSizeGlobal + 'rem';
+            });
+        }
+        
+function mostrarMisa() {
+    const ciclo = document.getElementById('select-ciclo').value;
+    const misaId = document.getElementById('select-misa').value;
+    const contenedor = document.getElementById('contenedor-misa');
+    const zonaSeleccion = document.getElementById('zona-seleccion');
+    const btnVolver = document.getElementById('btn-volver-container');
+    
+    if (!misaId) return;
+
+    const misa = datosLiturgicos[ciclo].find(m => m.id === misaId);
+    if (!misa) return;
+
+    if (zonaSeleccion) zonaSeleccion.style.display = 'none';
+    if (btnVolver) btnVolver.style.display = 'block';
+
+    if (contenedor) {
+        contenedor.innerHTML = `
+            <h2 class="misa-titulo">${misa.nombre}</h2>
+            <div class="barra-herramientas">
+                <div class="controles-tono">
+                    <button onclick="cambiarTextoGlobal(-0.1)">A-</button>
+                    <button onclick="cambiarTextoGlobal(0.1)">A+</button>
+                    <span style="font-size:0.8rem; margin-left:10px;">Texto</span>
+                </div>
+                <button onclick="window.print()" class="btn-primary" style="width:auto; padding: 5px 15px;">Generar PDF</button>
+                <button onclick="location.reload()" class="btn-primary" style="width:auto; padding: 5px 15px;">Nueva búsqueda</button>
+            </div>
+        `;
+
+        misa.cantos.forEach(item => {
+            // Extrae el ID y el nombre del momento según la estructura usada
+            const songId = typeof item === 'object' ? item.id : item;
+            const momentoNombre = typeof item === 'object' ? item.momento : '';
+
+            // Un id de texto (p. ej. "sadv2B") es un salmo de salmo.js; un id
+            // numérico es un canto de lista_canciones.js.
+            const esSalmo = typeof songId === 'string';
+            const song = esSalmo
+                ? (typeof salmos !== 'undefined' ? salmos.find(s => s.id === songId) : undefined)
+                : canciones.find(s => s.id === songId);
+            if (song) {
+                const tonoBaseInicial = song.tonoOriginal.split('(')[0].trim();
+                const escalaInicial = tonosConBemolesLocal.includes(tonoBaseInicial) ? escalaBemolesLocal : escalaSostenidosLocal;
+
+                const card = document.createElement('div');
+                card.className = 'song-card';
+                
+                card.innerHTML = `
+                    <div style="margin-bottom:15px; border-bottom:1px solid #eee; padding-bottom:10px;">
+                        ${momentoNombre ? `<span style="background: var(--primary, #004488); color: white; padding: 3px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; display: inline-block; margin-bottom: 8px;">${momentoNombre}</span>` : ''}
+                        <div class="song-header-top">
+                            <h3 style="margin:0;">${song.titulo}</h3>
+                            ${esSalmo ? '' : `<div class="controles-tono">
+                                <button onclick="cambiarTonoLocal(${song.id}, -1)">-</button>
+                                <button onclick="cambiarTonoLocal(${song.id}, 0)">⟳</button>
+                                <button onclick="cambiarTonoLocal(${song.id}, 1)">+</button>
+                            </div>`}
+                        </div>
+                        <div class="song-header-meta">
+                            ${esSalmo ? `<span style="font-style: italic;">Salmo responsorial</span>` : `<span style="font-style: italic;">Autor: ${song.autor || 'Desconocido'}</span>
+                            <span style="background: rgba(128,128,128,0.15); padding: 3px 8px; border-radius: 5px; font-weight: bold;">
+                                Tono: <span id="tono-label-${song.id}">${song.tonoOriginal}</span>
+                            </span>`}
+                        </div>
+                    </div>
+                    <div id="song-body-${song.id}" class="lyrics-container" data-offset="0" style="font-size: ${fontSizeGlobal}rem">
+                        ${formatearAcordesEnLetra(song.letra, 0, escalaInicial, song.tonoOriginal)}
+                    </div>
+                `;
+                contenedor.appendChild(card);
+            }
+        });
+    }
+    window.scrollTo(0, 0);
+}
+
+function cambiarTonoLocal(id, delta) {
+    const song = canciones.find(s => s.id === id);
+    const container = document.getElementById(`song-body-${id}`);
+    if (!song || !container) return;
+
+    let offset = parseInt(container.getAttribute('data-offset'));
+    offset = (delta === 0) ? 0 : offset + delta;
+    container.setAttribute('data-offset', offset);
+
+    const nuevoTono = calcularNombreTono(song.tonoOriginal, offset);
+    
+    // Extraemos únicamente la nota base para identificar si usa bemoles
+    const tonoBase = nuevoTono.split('(')[0].trim();
+    const escala = tonosConBemolesLocal.includes(tonoBase) ? escalaBemolesLocal : escalaSostenidosLocal;
+
+    container.innerHTML = formatearAcordesEnLetra(song.letra, offset, escala, nuevoTono);
+
+    const labelTono = document.getElementById(`tono-label-${id}`);
+    if (labelTono) {
+        labelTono.textContent = nuevoTono;
+    }
+}
+    </script>
+</body>
+</html>
