@@ -14,7 +14,7 @@ const CONFIG = {
 
   // Tema: "liturgico" cambia solo (morado en Adviento/Cuaresma, dorado en
   // Navidad/Pascua, azul el resto del año). O fijo: "azul" | "morado" | "dorado".
-  tema: "azul", // azul | morado | dorado (fijo, sin cambio por período)
+  tema: "azul", // azul | rojo | amarillo | verde | naranja | morado | dorado (fijo)
   colores: { // Paleta personalizada (opcional; deja "" para usar la del tema)
     primario: "", acento: "", fondo: "", tarjeta: "", texto: "", acordes: ""
   },

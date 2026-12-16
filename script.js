@@ -438,9 +438,7 @@ function aplicarConfiguracion() {
     const tema = CONFIG.tema || 'azul';
     if (tema === 'liturgico') aplicarTemaLiturgico(); // opcional
     else {
-        document.body.classList.remove('tema_morado', 'tema_dorado');
-        if (tema === 'morado') document.body.classList.add('tema_morado');
-        if (tema === 'dorado') document.body.classList.add('tema_dorado');
+        document.body.classList.add('tema_' + tema);
         const col = CONFIG.colores || {};
         const mapa = { primario:'--primary', acento:'--accent', fondo:'--bg-body', tarjeta:'--bg-card', texto:'--text-main', acordes:'--red-chord' };
         Object.entries(mapa).forEach(([k,v]) => { if (col[k]) document.body.style.setProperty(v, col[k]); });

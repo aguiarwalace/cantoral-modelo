@@ -35,6 +35,16 @@
     --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
     --bg-box: #ffffff81;
 }
+
+/* --- PALETAS PREPROGRAMADAS (elegir en config.js: tema) --- */
+.tema_azul { --primary:#004488; --accent:#d4af37; --bg-body:#cfedff; --bg-card:#ffffff; --text-main:#333333; --red-chord:#e74c3c; }
+.tema_rojo { --primary:#8b0000; --accent:#d4af37; --bg-body:#fdecec; --bg-card:#ffffff; --text-main:#333333; --red-chord:#c0392b; }
+.tema_amarillo { --primary:#8a6d00; --accent:#d4af37; --bg-body:#fff8e1; --bg-card:#ffffff; --text-main:#333333; --red-chord:#e67e22; }
+.tema_verde { --primary:#1b5e20; --accent:#c9a227; --bg-body:#e8f5e9; --bg-card:#ffffff; --text-main:#333333; --red-chord:#c0392b; }
+.tema_naranja { --primary:#bf360c; --accent:#f9a825; --bg-body:#fff3e0; --bg-card:#ffffff; --text-main:#333333; --red-chord:#d84315; }
+.tema_morado { --primary:#610088; --accent:#9a37d4; --bg-body:#f1cfff; --bg-card:#ffffff; --text-main:#333333; --red-chord:#a83ce7; }
+.tema_dorado { --primary:#7a5c00; --accent:#c9a227; --bg-body:#faf5e6; --bg-card:#ffffff; --text-main:#333333; --red-chord:#c0392b; }
+
 /* --- BASE --- */
 body {
     background-color: var(--bg-body);
