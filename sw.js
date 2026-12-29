@@ -1,6 +1,6 @@
 // Service Worker del cantoral (modelo reutilizable). Hecho por Muse.
 // IMPORTANTE: sube la versión de CACHE_NAME en cada cambio de código o cantos.
-const CACHE_NAME = 'cantoral-modelo-v1';
+const CACHE_NAME = 'cantoral-modelo-v2';
 const ASSETS_TO_CACHE = [
     './',
     './index.html',
